@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MQP 17 - Purulia Zilla School | WBBSE Class IX Mathematics Solution</title>
+
+  <!-- Google Font for crisp Bengali rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- MathJax 3 (SVG output for crisp, font-safe PDF printing) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    /* Page setup for multi-page A4 printing */
+    @page {
+      size: A4 portrait;
+      margin: 18mm 14mm 18mm 14mm;
+
+      @top-center {
+        content: "MQP 17 - Purulia Zilla School";
+        font-family: "Noto Sans Bengali", Arial, sans-serif;
+        font-size: 9.5pt;
+        font-weight: 700;
+        color: #1e3a8a;
+        border-bottom: 1px solid #cbd5e1;
+        width: 100%;
+        padding-bottom: 4px;
+        margin-bottom: 6px;
+      }
+
+      @bottom-left {
+        content: "https://students.nandysagar.in/";
+        font-family: Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #475569;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 4px;
+      }
+
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: Arial, sans-serif;
+        font-size: 8.5pt;
+        font-weight: 600;
+        color: #334155;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 4px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Noto Sans Bengali", "Segoe UI", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      overflow: visible;
+      height: auto;
+    }
+
+    /* Repeating Center Watermark on every printed page */
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 120pt;
+      font-weight: 700;
+      color: rgba(30, 58, 138, 0.06);
+      letter-spacing: 8px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      white-space: nowrap;
+    }
+
+    /* Screen toolbar (hidden in print) */
+    .toolbar {
+      max-width: 210mm;
+      margin: 14px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #1e3a8a;
+      color: #ffffff;
+      border-radius: 6px;
+      font-size: 10pt;
+    }
+
+    .toolbar button {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 9.5pt;
+    }
+
+    .toolbar button:hover {
+      background: #e2e8f0;
+    }
+
+    /* Main document wrapper (block layout so browsers never clip pages) */
+    .document-container {
+      position: relative;
+      z-index: 1;
+      max-width: 210mm;
+      margin: 14px auto 30px;
+      padding: 18px 24px 28px;
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+      display: block;
+    }
+
+    /* Title Banner */
+    .doc-header {
+      text-align: center;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .doc-header h1 {
+      margin: 0;
+      font-size: 16pt;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    .doc-header p {
+      margin: 4px 0 0;
+      font-size: 10pt;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #eff6ff;
+      border-left: 4px solid #1e3a8a;
+      padding: 6px 12px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 11pt;
+      color: #1e3a8a;
+    }
+
+    /* Individual question blocks */
+    .q-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .q-text {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .q-num {
+      color: #1e3a8a;
+      margin-right: 4px;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border-left: 3px solid #0284c7;
+      padding: 5px 10px;
+      margin: 6px 0 8px;
+      font-size: 9.8pt;
+      color: #0c4a6e;
+    }
+
+    .formula-label {
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    .solution-body {
+      margin: 4px 0 8px;
+      padding-left: 4px;
+    }
+
+    .solution-body p {
+      margin: 3px 0;
+    }
+
+    .ans-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 10pt;
+    }
+
+    /* Geometry layout: text + SVG diagram side by side */
+    .geo-row {
+      display: table;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .geo-text {
+      display: table-cell;
+      vertical-align: top;
+      padding-right: 12px;
+    }
+
+    .geo-diagram {
+      display: table-cell;
+      vertical-align: middle;
+      width: 215px;
+      text-align: center;
+    }
+
+    .geo-diagram svg {
+      max-width: 210px;
+      height: auto;
+      border: 1px dashed #cbd5e1;
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 4px;
+    }
+
+    /* Answer Key Table */
+    .summary-section {
+      margin-top: 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .summary-section h2 {
+      font-size: 11.5pt;
+      color: #1e3a8a;
+      margin: 0 0 8px;
+      border-bottom: 1.5px solid #1e3a8a;
+      padding-bottom: 4px;
+    }
+
+    table.ans-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      text-align: center;
+    }
+
+    table.ans-table th,
+    table.ans-table td {
+      border: 1px solid #94a3b8;
+      padding: 5px 6px;
+    }
+
+    table.ans-table th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    table.ans-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Print-specific overrides */
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        overflow: visible !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .document-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+
+      .q-card {
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Center Watermark -->
+  <div class="watermark">S.N.</div>
+
+  <!-- Screen Print Toolbar -->
+  <div class="toolbar">
+    <span><strong>MQP 17 - Purulia Zilla School</strong> — WBBSE Class IX Mathematics Analytical Solution</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- Main Printable Content -->
+  <div class="document-container">
+
+    <div class="doc-header">
+      <h1>MQP 17 – Purulia Zilla School</h1>
+      <p>WBBSE Class IX Mathematics • সম্পূর্ণ বিশ্লেষণাত্মক সমাধান (Analytical Solutions)</p>
+    </div>
+
+    <div class="section-title">
+      <span>১. সঠিক উত্তরটি নির্বাচন করো :</span>
+      <span>1 × 14 = 14</span>
+    </div>
+
+    <!-- Question (i) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(i)</span> মূলদ সংখ্যাটি হল — (a) $\sqrt{7}$, (b) $\sqrt{50}$, (c) $\sqrt{100}$, (d) $\sqrt{29}$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত ধারণা / সূত্র:</span> যে সংখ্যাকে $\frac{p}{q}$ আকারে প্রকাশ করা যায় (যেখানে $p, q$ পূর্ণসংখ্যা এবং $q \neq 0$), তাকে মূলদ সংখ্যা বলে। কোনো পূর্ণবর্গ সংখ্যার বর্গমূল সর্বদা মূলদ সংখ্যা হয়।
+      </div>
+      <div class="solution-body">
+        <p>এখানে, $7, 50$ এবং $29$ পূর্ণবর্গ সংখ্যা নয়, তাই $\sqrt{7}, \sqrt{50} (= 5\sqrt{2})$ এবং $\sqrt{29}$ অমূলদ সংখ্যা।</p>
+        <p>কিন্তু, $\sqrt{100} = 10 = \frac{10}{1}$, যা একটি মূলদ সংখ্যা।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (c) $\sqrt{100}$</div>
+    </div>
+
+    <!-- Question (ii) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(ii)</span> $15$টি পেনের ক্রয়মূল্য $20$টি পেনের বিক্রয়মূল্যের সমান হলে, ক্ষতির হার — (a) $25\%$, (b) $20\%$, (c) $15\%$, (d) $10\%$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত সূত্র:</span> $\text{ক্ষতি} = \text{ক্রয়মূল্য} - \text{বিক্রয়মূল্য}$ এবং $\text{ক্ষতির হার} = \frac{\text{মোট ক্ষতি}}{\text{মোট ক্রয়মূল্য}} \times 100\%$
+      </div>
+      <div class="solution-body">
+        <p>ধরি, $1$টি পেনের ক্রয়মূল্য $= x$ টাকা। তাহলে, $15$টি পেনের ক্রয়মূল্য $= 15x$ টাকা এবং $20$টি পেনের ক্রয়মূল্য $= 20x$ টাকা।</p>
+        <p>শর্তানুসারে, $20$টি পেনের বিক্রয়মূল্য $= 15$টি পেনের ক্রয়মূল্য $= 15x$ টাকা।</p>
+        <p>$\therefore$ মোট ক্ষতি $= 20x - 15x = 5x$ টাকা।</p>
+        <p>$\therefore$ ক্ষতির হার $= \frac{5x}{20x} \times 100\% = 25\%$।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (a) $25\%$</div>
+    </div>
+
+    <!-- Question (iii) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(iii)</span> $62^3 - 99^3 + 37^3 + 3 \times 62 \times 99 \times 37$-এর মান — (a) $198$, (b) $0$, (c) $99$, (d) $3377388$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত সূত্র:</span> $a + b + c = 0$ হলে, $a^3 + b^3 + c^3 - 3abc = 0$ হয়।
+      </div>
+      <div class="solution-body">
+        <p>প্রদত্ত রাশিটি লেখা যায়: $(62)^3 + (-99)^3 + (37)^3 - 3 \times 62 \times (-99) \times 37$</p>
+        <p>ধরি, $a = 62$, $b = -99$, $c = 37$।</p>
+        <p>এখানে, $a + b + c = 62 + (-99) + 37 = 99 - 99 = 0$।</p>
+        <p>$\therefore a^3 + b^3 + c^3 - 3abc = 0$।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (b) $0$</div>
+    </div>
+
+    <!-- Question (iv) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(iv)</span> $\log_{\sqrt{2}} x = a$ হলে, $\log_{2\sqrt{2}} x$-এর মান হবে — (a) $\frac{a}{3}$, (b) $a$, (c) $2a$, (d) $3a$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত সূত্র:</span> $\log_{b^n} M = \frac{1}{n}\log_b M$ (অথবা, $\log_b M = k \iff M = b^k$)
+      </div>
+      <div class="solution-body">
+        <p>এখানে, $2\sqrt{2} = (\sqrt{2})^2 \cdot \sqrt{2} = (\sqrt{2})^3$।</p>
+        <p>$\therefore \log_{2\sqrt{2}} x = \log_{(\sqrt{2})^3} x = \frac{1}{3} \log_{\sqrt{2}} x = \frac{a}{3}$।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (a) $\frac{a}{3}$</div>
+    </div>
+
+    <!-- Question (v) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(v)</span> $\left[\left\{\left(-\frac{1}{2}\right)^2\right\}^{-2}\right]^{-1}$-এর মান — (a) $16$, (b) $\frac{1}{16}$, (c) $4\frac{1}{2}$, (d) $5\frac{1}{2}$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত সূত্র:</span> $(a^m)^n = a^{m \times n}$ এবং $(-a)^{2k} = a^{2k}$ (যেখানে $k$ পূর্ণসংখ্যা)
+      </div>
+      <div class="solution-body">
+        <p>$\left[\left\{\left(-\frac{1}{2}\right)^2\right\}^{-2}\right]^{-1} = \left(-\frac{1}{2}\right)^{2 \times (-2) \times (-1)} = \left(-\frac{1}{2}\right)^4 = \frac{(-1)^4}{2^4} = \frac{1}{16}$।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (b) $\frac{1}{16}$</div>
+    </div>
+
+    <!-- Question (vi) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(vi)</span> $2x - 3y = 0$ সমীকরণের লেখচিত্রটি — (a) $x$-অক্ষের সমান্তরাল, (b) $y$-অক্ষের সমান্তরাল, (c) মূলবিন্দুগামী, (d) $(2, 0)$ বিন্দুগামী।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত ধারণা / সূত্র:</span> $ax + by = 0$ আকারের (যেখানে ধ্রুবক পদ শূন্য) যেকোনো রৈখিক সমীকরণের লেখচিত্র সর্বদা মূলবিন্দু $(0, 0)$ দিয়ে যায়।
+      </div>
+      <div class="solution-body">
+        <p>প্রদত্ত সমীকরণ $2x - 3y = 0$-এ $x = 0$ এবং $y = 0$ বসিয়ে পাই: $2(0) - 3(0) = 0 - 0 = 0$, যা সমীকরণটিকে সিদ্ধ করে।</p>
+        <p>অর্থাৎ $(0, 0)$ বিন্দুটি লেখচিত্রের ওপর অবস্থিত। সুতরাং লেখচিত্রটি মূলবিন্দুগামী।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (c) মূলবিন্দুগামী</div>
+    </div>
+
+    <!-- Question (vii) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(vii)</span> $x = 2t$ এবং $y = \frac{t}{3} - 1$ হলে, $t$-এর যে মানের জন্য $x = 4y$ হবে তা হল — (a) $-2$, (b) $-3$, (c) $6$, (d) $-6$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত পদ্ধতি:</span> প্রদত্ত শর্ত $x = 4y$-এ $x$ ও $y$-এর মান প্রতিস্থাপন করে একচলবিশিষ্ট রৈখিক সমীকরণ সমাধান।
+      </div>
+      <div class="solution-body">
+        <p>শর্তানুসারে, $x = 4y$</p>
+        <p>$\implies 2t = 4\left(\frac{t}{3} - 1\right) \implies 2t = \frac{4t}{3} - 4$</p>
+        <p>$\implies 2t - \frac{4t}{3} = -4 \implies \frac{6t - 4t}{3} = -4 \implies \frac{2t}{3} = -4 \implies 2t = -12 \implies t = -6$।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (d) $-6$</div>
+    </div>
+
+    <!-- Question (viii) with SVG Diagram -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(viii)</span> $\triangle ABC$-এর $BC, CA$ এবং $AB$ বাহুর মধ্যবিন্দু যথাক্রমে $D, E, F$। যদি $\triangle ABC = 16$ বর্গসেমি হয়, তাহলে $FBCE$ ট্রাপিজিয়াম আকারের ক্ষেত্রফল — (a) $40$ বর্গসেমি, (b) $8$ বর্গসেমি, (c) $12$ বর্গসেমি, (d) $100$ বর্গসেমি।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত উপপাদ্য:</span> কোনো ত্রিভুজের তিন বাহুর মধ্যবিন্দুগুলি যোগ করলে ত্রিভুজটি চারটি সর্বসম (সমান ক্ষেত্রফলবিশিষ্ট) ত্রিভুজে বিভক্ত হয়। অর্থাৎ, $\triangle AFE = \triangle FBD = \triangle DEF = \triangle EDC = \frac{1}{4}\triangle ABC$।
+      </div>
+      <div class="geo-row">
+        <div class="geo-text">
+          <div class="solution-body">
+            <p>যেহেতু $F$ ও $E$ যথাক্রমে $AB$ ও $AC$-এর মধ্যবিন্দু, তাই $FE \parallel BC$ এবং $FBCE$ একটি ট্রাপিজিয়াম।</p>
+            <p>এখানে, $\triangle AFE = \frac{1}{4} \times \triangle ABC = \frac{1}{4} \times 16 = 4$ বর্গসেমি।</p>
+            <p>$\therefore$ ট্রাপিজিয়াম $FBCE$-এর ক্ষেত্রফল $= \triangle ABC - \triangle AFE = 16 - 4 = 12$ বর্গসেমি।</p>
+          </div>
+          <div class="ans-badge">সঠিক উত্তর: (c) $12$ বর্গসেমি</div>
+        </div>
+        <div class="geo-diagram">
+          <svg viewBox="0 0 220 155" xmlns="http://www.w3.org/2000/svg">
+            <!-- Shaded Trapezium FBCE -->
+            <polygon points="67.5,75 25,135 195,135 152.5,75" fill="#dbeafe" stroke="none" />
+            <!-- Main Triangle ABC -->
+            <polygon points="110,15 25,135 195,135" fill="none" stroke="#1e293b" stroke-width="2" />
+            <!-- Midpoint segments -->
+            <line x1="67.5" y1="75" x2="152.5" y2="75" stroke="#1d4ed8" stroke-width="1.8" />
+            <line x1="67.5" y1="75" x2="110" y2="135" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" />
+            <line x1="152.5" y1="75" x2="110" y2="135" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" />
+            <!-- Points -->
+            <circle cx="67.5" cy="75" r="2.5" fill="#1d4ed8" />
+            <circle cx="152.5" cy="75" r="2.5" fill="#1d4ed8" />
+            <circle cx="110" cy="135" r="2.5" fill="#1d4ed8" />
+            <!-- Labels -->
+            <text x="110" y="11" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">A</text>
+            <text x="15" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">B</text>
+            <text x="205" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">C</text>
+            <text x="110" y="150" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d4ed8">D</text>
+            <text x="164" y="78" text-anchor="start" font-size="11.5" font-weight="bold" fill="#1d4ed8">E</text>
+            <text x="56" y="78" text-anchor="end" font-size="11.5" font-weight="bold" fill="#1d4ed8">F</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question (ix) with SVG Diagram -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(ix)</span> $\triangle ABC$-এর লম্ববিন্দু $O$, $\angle BAC = 40^\circ$ হলে, $\angle BOC$-এর পরিমাপ — (a) $80^\circ$, (b) $140^\circ$, (c) $110^\circ$, (d) $40^\circ$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত জ্যামিতিক ধর্ম:</span> কোনো ত্রিভুজের লম্ববিন্দু $O$ হলে, $\angle BOC + \angle BAC = 180^\circ$ (চতুর্ভুজের চারটি কোণের সমষ্টি $360^\circ$ ও বিপ্রতীপ কোণ সমান)।
+      </div>
+      <div class="geo-row">
+        <div class="geo-text">
+          <div class="solution-body">
+            <p>ধরি, $BE \perp AC$ এবং $CF \perp AB$ পরস্পরকে লম্ববিন্দু $O$-তে ছেদ করেছে।</p>
+            <p>সুতরাং, $AFOE$ চতুর্ভুজে $\angle AFO = 90^\circ$ এবং $\angle AEO = 90^\circ$।</p>
+            <p>$\therefore \angle FOE = 360^\circ - (\angle FAE + \angle AFO + \angle AEO)$</p>
+            <p>$= 360^\circ - (40^\circ + 90^\circ + 90^\circ) = 360^\circ - 220^\circ = 140^\circ$।</p>
+            <p>বিপ্রতীপ কোণ হওয়ায়, $\angle BOC = \angle FOE = 140^\circ$।</p>
+          </div>
+          <div class="ans-badge">সঠিক উত্তর: (b) $140^\circ$</div>
+        </div>
+        <div class="geo-diagram">
+          <svg viewBox="0 0 220 155" xmlns="http://www.w3.org/2000/svg">
+            <!-- Triangle ABC -->
+            <polygon points="110,15 30,140 190,140" fill="none" stroke="#1e293b" stroke-width="2" />
+            <!-- Altitudes BE and CF -->
+            <line x1="30" y1="140" x2="143.5" y2="67.4" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2" />
+            <line x1="190" y1="140" x2="76.5" y2="67.4" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2" />
+            <!-- Orthocentre O -->
+            <circle cx="110" cy="88.8" r="3" fill="#dc2626" />
+            <!-- Angle arcs -->
+            <path d="M 101,29 A 16,16 0 0,0 119,29" fill="none" stroke="#16a34a" stroke-width="1.5" />
+            <path d="M 99,96 A 14,14 0 0,0 121,96" fill="none" stroke="#dc2626" stroke-width="1.5" />
+            <!-- Labels -->
+            <text x="110" y="11" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">A</text>
+            <text x="20" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">B</text>
+            <text x="200" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">C</text>
+            <text x="67" y="66" text-anchor="end" font-size="11" font-weight="bold" fill="#0284c7">F</text>
+            <text x="153" y="66" text-anchor="start" font-size="11" font-weight="bold" fill="#0284c7">E</text>
+            <text x="110" y="81" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626">O</text>
+            <text x="110" y="45" text-anchor="middle" font-size="10" font-weight="bold" fill="#16a34a">40°</text>
+            <text x="110" y="113" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">140°</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question (x) with SVG Diagram -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(x)</span> একটি বৃত্তাকার ক্ষেত্রের পরিধি ও ক্ষেত্রফলের সাংখ্যমান সমান। ওই বৃত্তের পরিলিখিত বর্গক্ষেত্রের কর্ণের দৈর্ঘ্য — (a) $4$ একক, (b) $2$ একক, (c) $4\sqrt{2}$ একক, (d) $2\sqrt{2}$ একক।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত সূত্র:</span> বৃত্তের পরিধি $= 2\pi r$, ক্ষেত্রফল $= \pi r^2$; পরিলিখিত বর্গক্ষেত্রের বাহু ($a$) $= \text{বৃত্তের ব্যাস } (2r)$ এবং বর্গক্ষেত্রের কর্ণ $= a\sqrt{2}$।
+      </div>
+      <div class="geo-row">
+        <div class="geo-text">
+          <div class="solution-body">
+            <p>ধরি, বৃত্তের ব্যাসার্ধ $= r$ একক।</p>
+            <p>শর্তানুসারে, $2\pi r = \pi r^2 \implies r = 2$ একক (যেহেতু $r \neq 0$)।</p>
+            <p>$\therefore$ বৃত্তের ব্যাস $= 2r = 2 \times 2 = 4$ একক।</p>
+            <p>সুতরাং, পরিলিখিত বর্গক্ষেত্রের প্রতিটি বাহুর দৈর্ঘ্য $a = 4$ একক।</p>
+            <p>$\therefore$ বর্গক্ষেত্রটির কর্ণের দৈর্ঘ্য $= a\sqrt{2} = 4\sqrt{2}$ একক।</p>
+          </div>
+          <div class="ans-badge">সঠিক উত্তর: (c) $4\sqrt{2}$ একক</div>
+        </div>
+        <div class="geo-diagram">
+          <svg viewBox="0 0 210 155" xmlns="http://www.w3.org/2000/svg">
+            <!-- Circumscribed Square ABCD -->
+            <rect x="45" y="18" width="120" height="120" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+            <!-- Inscribed Circle -->
+            <circle cx="105" cy="78" r="60" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+            <!-- Diameter -->
+            <line x1="45" y1="78" x2="165" y2="78" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="4,3" />
+            <!-- Diagonal AC -->
+            <line x1="45" y1="18" x2="165" y2="138" stroke="#dc2626" stroke-width="1.8" />
+            <!-- Center O -->
+            <circle cx="105" cy="78" r="2.5" fill="#0f172a" />
+            <!-- Labels -->
+            <text x="36" y="16" font-size="11.5" font-weight="bold" fill="#0f172a">A</text>
+            <text x="169" y="16" font-size="11.5" font-weight="bold" fill="#0f172a">B</text>
+            <text x="169" y="147" font-size="11.5" font-weight="bold" fill="#0f172a">C</text>
+            <text x="36" y="147" font-size="11.5" font-weight="bold" fill="#0f172a">D</text>
+            <text x="105" y="73" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">2r = 4</text>
+            <text x="132" y="102" font-size="9.5" font-weight="bold" fill="#dc2626">4√2</text>
+            <text x="105" y="151" text-anchor="middle" font-size="9.5" fill="#334155">বাহু = 4 একক</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question (xi) — Updated without 1/2 -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(xi)</span> $(0, 0), (4, -3)$ এবং $(x, y)$ বিন্দু তিনটি সমরেখ হলে — (a) $x = 8, y = -6$, (b) $x = 8, y = 6$, (c) $x = 4, y = -6$, (d) $x = -8, y = -6$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত সূত্র:</span> $(x_1, y_1), (x_2, y_2)$ এবং $(x_3, y_3)$ বিন্দু তিনটি সমরেখ হওয়ার শর্ত:
+        $x_1(y_2 - y_3) + x_2(y_3 - y_1) + x_3(y_1 - y_2) = 0$
+      </div>
+      <div class="solution-body">
+        <p>প্রদত্ত বিন্দু তিনটি $(0, 0), (4, -3)$ ও $(x, y)$ সমরেখ হওয়ায় পাই:</p>
+        <p>$0(-3 - y) + 4(y - 0) + x\{0 - (-3)\} = 0$</p>
+        <p>$\implies 0 + 4y + 3x = 0 \implies 3x + 4y = 0$</p>
+        <p>অপশন (a)-এর মান $x = 8, y = -6$ বসিয়ে পাই: $3(8) + 4(-6) = 24 - 24 = 0$ (সমীকরণটিকে সিদ্ধ করে)।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (a) $x = 8, y = -6$</div>
+    </div>
+
+    <!-- Question (xii) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(xii)</span> একটি সমবাহু ত্রিভুজের ক্ষেত্রফল, পরিসীমা এবং উচ্চতা যথাক্রমে $a, s$ এবং $h$ হলে, $\frac{2a}{sh}$-এর মান — (a) $1$, (b) $\frac{1}{2}$, (c) $\frac{1}{3}$, (d) $\frac{1}{4}$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত সূত্র:</span> সমবাহু ত্রিভুজের প্রতিটি বাহু $x$ হলে, ক্ষেত্রফল $a = \frac{1}{2} \times x \times h = \frac{\sqrt{3}}{4}x^2$, পরিসীমা $s = 3x$ এবং উচ্চতা $h = \frac{\sqrt{3}}{2}x$।
+      </div>
+      <div class="solution-body">
+        <p>ধরি, সমবাহু ত্রিভুজটির প্রতিটি বাহুর দৈর্ঘ্য $= x$ একক।</p>
+        <p>সুতরাং, ক্ষেত্রফল $a = \frac{1}{2}xh \implies 2a = xh$ এবং পরিসীমা $s = 3x$।</p>
+        <p>$\therefore \frac{2a}{sh} = \frac{xh}{3x \cdot h} = \frac{1}{3}$।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (c) $\frac{1}{3}$</div>
+    </div>
+
+    <!-- Question (xiii) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(xiii)</span> $1 - 5, 6 - 10, \dots$ শ্রেণির শ্রেণি দৈর্ঘ্য — (a) $4$, (b) $5$, (c) $4.5$, (d) $5.5$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত সূত্র:</span> $\text{শ্রেণি দৈর্ঘ্য} = \text{উচ্চ শ্রেণি-সীমানা} - \text{নিম্ন শ্রেণি-সীমানা}$ (অন্তর্ভুক্তিমূলক শ্রেণির ক্ষেত্রে উভয় প্রান্তে $\frac{d}{2} = 0.5$ সমন্বয় করতে হয়)।
+      </div>
+      <div class="solution-body">
+        <p>প্রদত্ত শ্রেণিগুলি বিচ্ছিন্ন ($6 - 5 = 1$, তাই $\frac{1}{2} = 0.5$)।</p>
+        <p>প্রথম শ্রেণির ($1 - 5$) নিম্ন শ্রেণি-সীমানা $= 1 - 0.5 = 0.5$ এবং উচ্চ শ্রেণি-সীমানা $= 5 + 0.5 = 5.5$।</p>
+        <p>$\therefore$ শ্রেণি দৈর্ঘ্য $= 5.5 - 0.5 = 5$।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (b) $5$</div>
+    </div>
+
+    <!-- Question (xiv) -->
+    <div class="q-card">
+      <div class="q-text"><span class="q-num">(xiv)</span> $(27)^x = (81)^y$ হলে, $x : y$-এর মান — (a) $3 : 5$, (b) $4 : 3$, (c) $4 : 5$, (d) $3 : 4$।</div>
+      <div class="formula-box">
+        <span class="formula-label">ব্যবহৃত সূত্র:</span> $(a^m)^n = a^{mn}$ এবং $a^p = a^q \implies p = q$ (যেখানে $a \neq 0, \pm 1$)
+      </div>
+      <div class="solution-body">
+        <p>প্রদত্ত: $(27)^x = (81)^y \implies (3^3)^x = (3^4)^y \implies 3^{3x} = 3^{4y}$</p>
+        <p>উভয় পক্ষের ঘাত তুলনা করে পাই: $3x = 4y \implies \frac{x}{y} = \frac{4}{3} \implies x : y = 4 : 3$।</p>
+      </div>
+      <div class="ans-badge">সঠিক উত্তর: (b) $4 : 3$</div>
+    </div>
+
+    <!-- Quick Reference Answer Key -->
+    <div class="summary-section">
+      <h2>একনজরে উত্তরমালা (Quick Answer Key)</h2>
+      <table class="ans-table">
+        <thead>
+          <tr>
+            <th>প্রশ্ন</th>
+            <th>(i)</th>
+            <th>(ii)</th>
+            <th>(iii)</th>
+            <th>(iv)</th>
+            <th>(v)</th>
+            <th>(vi)</th>
+            <th>(vii)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>উত্তর</strong></td>
+            <td>(c) $\sqrt{100}$</td>
+            <td>(a) $25\%$</td>
+            <td>(b) $0$</td>
+            <td>(a) $\frac{a}{3}$</td>
+            <td>(b) $\frac{1}{16}$</td>
+            <td>(c) মূলবিন্দুগামী</td>
+            <td>(d) $-6$</td>
+          </tr>
+        </tbody>
+        <thead>
+          <tr>
+            <th>প্রশ্ন</th>
+            <th>(viii)</th>
+            <th>(ix)</th>
+            <th>(x)</th>
+            <th>(xi)</th>
+            <th>(xii)</th>
+            <th>(xiii)</th>
+            <th>(xiv)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>উত্তর</strong></td>
+            <td>(c) $12$ বর্গসেমি</td>
+            <td>(b) $140^\circ$</td>
+            <td>(c) $4\sqrt{2}$ একক</td>
+            <td>(a) $8, -6$</td>
+            <td>(c) $\frac{1}{3}$</td>
+            <td>(b) $5$</td>
+            <td>(b) $4 : 3$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>
